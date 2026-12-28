@@ -23,7 +23,7 @@ class Gate {
       online && event.launching === false && event.game === false &&
       event.playing === true && event.audible === true && event.enabled === true &&
       Array.isArray(event.processes) && track
-    const text = allow ? '♫ ' + track.title + (track.artist ? ' - ' + track.artist : '') : ''
+    const text = allow ? require('./format-music')(track) : ''
     const key = JSON.stringify([online,text])
     if (this.last !== key) {
       if (!send(text ? {op:'set',text} : {op:'release'})) {

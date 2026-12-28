@@ -37,7 +37,7 @@ assert.equal(tick({enabled:false}),'')
 console.log('PASS game priority, cooldown, disconnect, manual and automatic resume')
 
 const d = fs.mkdtempSync(path.join(__dirname,'fixture-'))
-for (const f of ['toolkit.js','theme.js','presence.js','audio.js'])
+for (const f of ['toolkit.js','theme.js','presence.js','audio.js','format-music.js'])
   fs.copyFileSync(path.join(__dirname,f),path.join(d,f))
 fs.copyFileSync(path.join(__dirname,'adapter-demo.js'),path.join(d,'adapter.js'))
 process.chdir(d)

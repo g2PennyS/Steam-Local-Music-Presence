@@ -29,7 +29,7 @@ module.exports = function(config,snapshot) {
     })) {
       if (fs.existsSync(hold) || fs.existsSync(game) ||
           JSON.stringify(first)!==JSON.stringify(snapshot())) return
-      return '♫ ' + first.title + (first.artist ? ' - '+first.artist : '')
+      return require('./format-music')(first)
     }
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,100)
   }

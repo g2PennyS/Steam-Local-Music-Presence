@@ -89,3 +89,13 @@ node toolkit.js rollback
 ~~~
 
 restore 仅预览，undo 校验并还原原音频。保持配置、目录及槽位顺序不变。检测到外部修改会拒绝覆盖，请另存现状并逐项对照 backup/plan.json。成功后手动归档整个 backup 再开始新批次。rollback 只还原上一次不同的本地主题脚本，无历史则关闭主题。已部署副本需手动同步。测试、限制和授权见 [审阅说明](REVIEW.md)。不要公开生成目录、配置、日志、备份或个人封面。
+
+### 自定义歌曲显示字段
+
+只需编辑项目根目录的 format-music.js。pull 和 watch 共用这个函数，默认显示「♫ 曲名 - 歌手」。曲名 title、歌手 artist 来自 local.json 的对应曲目，专辑 album 取专辑别名 name，没填时使用原名。改歌曲资料请编辑 local.json，改排列方式只需替换函数里的 return 那一行。例如下面这行把歌手放在前面，并附上专辑名，缺失字段会自动跳过。
+
+~~~js
+  return [artist, title, album].filter(Boolean).join(' · ')
+~~~
+
+只显示曲名可以写成 `return title`。保存后重启 watch，pull 在下次调用时生效。只改自己信任的代码。此方法仅改变音乐内容行，无法修改 Steam 昵称、应用名、在线状态或隐私设置。应用支持的字数与显示方式以实际客户端为准。
