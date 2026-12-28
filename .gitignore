@@ -1,0 +1,17 @@
+*
+!.gitignore
+!README.md
+!LICENSE
+!example.json
+!theme.js
+!test.js
+!REVIEW.md
+
+!toolkit.js
+!audio.js
+!presence.js
+!adapter-demo.js
+!integration.js
+!SteamAudioProbe.cs
+!before-game.ps1
+!pull.js

@@ -1,0 +1,21 @@
+[
+  {
+    "album": "Demo Disc",
+    "folder": "Demo",
+    "name": "纸上星图",
+    "tracks": [
+      {
+        "label": "01. Twin",
+        "file": "01a.mp3",
+        "title": "北",
+        "artist": "A"
+      },
+      {
+        "label": "01. Twin",
+        "file": "01b.flac",
+        "title": "南",
+        "artist": "B"
+      }
+    ]
+  }
+]
